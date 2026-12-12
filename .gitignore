@@ -1,0 +1,5 @@
+node_modules/
+frontend/dist/
+automation-tests/target/
+.DS_Store
+*.log

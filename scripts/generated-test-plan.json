@@ -1,0 +1,58 @@
+{
+  "generatedAt": "2026-12-12T08:41:50.556Z",
+  "promptUsed": "Role: Senior Quality Engineer specializing in Selenium E2E testing.\nTask: Generate positive and negative functional test case IDs for the ShopSmart React E-Commerce app.\nRequirements:\n- Product Catalog & Filtering: Display 6 products initially; Filter by category and search keyword; Disable Add to Cart button when stock is 0\n- Authentication: Reject invalid credentials with an error message; Allow demo user sign in and display greeting badge\n- Cart & Promo Codes: Increment item quantity and update subtotal; Apply SAVE10 for 10% discount and reject invalid codes; Show empty cart message after removing all items\n- Checkout: Validate required shipping fields; Generate ORD-XXXXXX confirmation and clear cart on success\nOutput Format: JSON array of { id, feature, type, expectedResult }.",
+  "generatedCases": [
+    {
+      "id": "TC_CATALOG_OUT_OF_STOCK_DISABLED",
+      "feature": "Product Catalog & Filtering",
+      "type": "Negative / Boundary",
+      "expectedResult": "Smart LED Desk Lamp (stock=0) has disabled Add to Cart button."
+    },
+    {
+      "id": "TC_CATALOG_SEARCH_AND_CATEGORY",
+      "feature": "Product Catalog & Filtering",
+      "type": "Positive",
+      "expectedResult": "Filtering Electronics + searching Keyboard returns 1 matching item."
+    },
+    {
+      "id": "TC_AUTH_INVALID_CREDENTIALS",
+      "feature": "Authentication",
+      "type": "Negative",
+      "expectedResult": "Displays \"Invalid email or password.\" error."
+    },
+    {
+      "id": "TC_AUTH_VALID_LOGIN",
+      "feature": "Authentication",
+      "type": "Positive",
+      "expectedResult": "Navbar displays \"Hi, Alex\" after valid sign in."
+    },
+    {
+      "id": "TC_CART_QUANTITY_AND_SAVE10_PROMO",
+      "feature": "Cart & Promo Codes",
+      "type": "Positive",
+      "expectedResult": "Subtotal $240.00 reduces to $216.00 after SAVE10."
+    },
+    {
+      "id": "TC_CART_REMOVE_EMPTY_STATE",
+      "feature": "Cart & Promo Codes",
+      "type": "Positive",
+      "expectedResult": "Removing last item renders empty cart state and count 0."
+    },
+    {
+      "id": "TC_CHECKOUT_E2E_ORDER_CONFIRMATION",
+      "feature": "Checkout",
+      "type": "E2E",
+      "expectedResult": "Submitting shipping form displays ORD-XXXXXX and resets cart count."
+    }
+  ],
+  "evaluationMetrics": {
+    "tp": 7,
+    "fp": 0,
+    "fn": 0,
+    "tn": 3,
+    "precision": 1,
+    "recall": 1,
+    "f1Score": 1,
+    "accuracy": 1
+  }
+}
